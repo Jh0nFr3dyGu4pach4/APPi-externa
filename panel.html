@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-izq">
+            <h1>🛍️ GuapachaStores</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">🏠 Productos</a>
+                <a href="inventario.html" class="nav-link">📦 Inventario</a>
+                <a href="caja.html" class="nav-link">🧾 Caja</a>
+            </nav>
+        </div>
+        <div class="header-der">
+            <button class="btn-tema" onclick="toggleTema()">
+                <span class="icono">🌙</span>
+                <span id="textoTema">Modo claro</span>
+            </button>
+            <div class="usuario-info">
+                <span class="usuario-avatar" id="usuarioAvatar">?</span>
+                <span class="usuario-nombre" id="usuarioNombre">Usuario</span>
+                <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <div class="bienvenida-banner">
+            <div>
+                <h2 class="page-title">👋 Bienvenido, <span id="nombreBienvenida">Usuario</span></h2>
+                <p class="page-subtitle">Selecciona un módulo para comenzar</p>
+            </div>
+        </div>
+
+        <div class="panel-cards">
+
+            <a href="index.html" class="panel-card">
+                <div class="panel-card-icon">🏠</div>
+                <h3>Productos</h3>
+                <p>Visualiza, busca y agrega productos al carrito</p>
+                <span class="panel-card-link">Ir al módulo →</span>
+            </a>
+
+            <a href="inventario.html" class="panel-card">
+                <div class="panel-card-icon">📦</div>
+                <h3>Inventario</h3>
+                <p>Gestiona el stock y visualiza el estado de los productos</p>
+                <span class="panel-card-link">Ir al módulo →</span>
+            </a>
+
+            <a href="caja.html" class="panel-card">
+                <div class="panel-card-icon">🧾</div>
+                <h3>Caja</h3>
+                <p>Registra ventas, genera comprobantes y consulta historial</p>
+                <span class="panel-card-link">Ir al módulo →</span>
+            </a>
+
+            <a href="registro.html" class="panel-card">
+                <div class="panel-card-icon">👥</div>
+                <h3>Usuarios</h3>
+                <p>Administra los usuarios registrados en el sistema</p>
+                <span class="panel-card-link">Ir al módulo →</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="panel.js"></script>
+</body>
+
+</html>

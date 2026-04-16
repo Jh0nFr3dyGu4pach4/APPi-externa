@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Productos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-izq">
+            <h1>🛍️ GuapachaStores</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link activo">🏠 Productos</a>
+                <a href="inventario.html" class="nav-link">📦 Inventario</a>
+                <a href="caja.html" class="nav-link">🧾 Caja</a>
+            </nav>
+        </div>
+        <div class="header-der">
+            <button class="btn-tema" onclick="toggleTema()">
+                <span class="icono">🌙</span>
+                <span id="textoTema">Modo claro</span>
+            </button>
+            <div class="usuario-info">
+                <span class="usuario-avatar" id="usuarioAvatar">?</span>
+                <span class="usuario-nombre" id="usuarioNombre">Usuario</span>
+                <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <div class="panel-izquierdo">
+            <div class="controles">
+                <input type="text" id="buscar" placeholder="Buscar producto...">
+                <button class="btn btn-primary" onclick="buscarProductos()">Buscar</button>
+                <select id="filtroCategoria" onchange="filtrarCategoria()">
+                    <option value="">Todas las categorías</option>
+                </select>
+                <select id="ordenar" onchange="ordenarProductos()">
+                    <option value="">Ordenar por precio</option>
+                    <option value="asc">Menor a mayor</option>
+                    <option value="desc">Mayor a menor</option>
+                </select>
+            </div>
+
+            <p class="resultados-info" id="infoResultados"></p>
+
+            <div id="resultado">
+                <p class="loading">Cargando productos...</p>
+            </div>
+        </div>
+
+        <div class="panel-derecho">
+            <div class="carrito-container">
+                <div class="carrito-header">
+                    <h2>Carrito</h2>
+                    <span class="carrito-badge" id="carritoBadge">0</span>
+                </div>
+                <div class="carrito-items" id="carrito">
+                    <p class="carrito-vacio">El carrito está vacío</p>
+                </div>
+                <div class="carrito-footer">
+                    <div class="carrito-total">
+                        <span>Total</span>
+                        <span class="carrito-total-valor" id="total">$0.00</span>
+                    </div>
+                    <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar carrito</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Verificar sesión al cargar
+        const sesionIndex = verificarSesion();
+        if (sesionIndex) mostrarUsuarioHeader(sesionIndex);
+    </script>
+</body>
+
+</html>

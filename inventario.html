@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-izq">
+            <h1>🛍️ GuapachaStores</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">🏠 Productos</a>
+                <a href="inventario.html" class="nav-link activo">📦 Inventario</a>
+                <a href="caja.html" class="nav-link">🧾 Caja</a>
+            </nav>
+        </div>
+        <div class="header-der">
+            <button class="btn-tema" onclick="toggleTema()">
+                <span class="icono">🌙</span>
+                <span id="textoTema">Modo claro</span>
+            </button>
+            <div class="usuario-info">
+                <span class="usuario-avatar" id="usuarioAvatar">?</span>
+                <span class="usuario-nombre" id="usuarioNombre">Usuario</span>
+                <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <div class="page-header">
+            <div>
+                <h2 class="page-title">📦 Inventario</h2>
+                <p class="page-subtitle">Gestión de productos y stock</p>
+            </div>
+            <div class="stats-row" id="statsRow">
+                <div class="stat-card">
+                    <span class="stat-label">Total productos</span>
+                    <span class="stat-valor" id="statTotal">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">En stock</span>
+                    <span class="stat-valor" id="statStock">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Valor total</span>
+                    <span class="stat-valor" id="statValor">$0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="controles">
+            <input type="text" id="buscar" placeholder="Buscar producto..." oninput="filtrarInventario()">
+            <select id="filtroCategoria" onchange="filtrarInventario()">
+                <option value="">Todas las categorías</option>
+            </select>
+            <select id="ordenar" onchange="filtrarInventario()">
+                <option value="">Ordenar por precio</option>
+                <option value="asc">Menor a mayor</option>
+                <option value="desc">Mayor a menor</option>
+            </select>
+            <button class="btn btn-secondary" onclick="resetearStock()">🔄 Resetear stock</button>
+        </div>
+
+        <p class="resultados-info" id="infoResultados"></p>
+
+        <div class="tabla-wrapper">
+            <table class="tabla-inventario" id="tablaInventario">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody">
+                    <tr><td colspan="7" class="loading">Cargando inventario...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="inventario.js"></script>
+    <script>
+        const sesionInv = verificarSesion();
+        if (sesionInv) mostrarUsuarioHeader(sesionInv);
+    </script>
+</body>
+
+</html>

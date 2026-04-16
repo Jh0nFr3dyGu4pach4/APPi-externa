@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-izq">
+            <h1>🛍️ GuapachaStores</h1>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-link">🏠 Productos</a>
+                <a href="inventario.html" class="nav-link">📦 Inventario</a>
+                <a href="caja.html" class="nav-link activo">🧾 Caja</a>
+            </nav>
+        </div>
+        <div class="header-der">
+            <button class="btn-tema" onclick="toggleTema()">
+                <span class="icono">🌙</span>
+                <span id="textoTema">Modo claro</span>
+            </button>
+            <div class="usuario-info">
+                <span class="usuario-avatar" id="usuarioAvatar">?</span>
+                <span class="usuario-nombre" id="usuarioNombre">Usuario</span>
+                <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Salir</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-container">
+
+        <div class="page-header">
+            <div>
+                <h2 class="page-title">🧾 Módulo de Caja</h2>
+                <p class="page-subtitle">Registro de ventas en tiempo real</p>
+            </div>
+            <div class="stats-row">
+                <div class="stat-card">
+                    <span class="stat-label">Ventas hoy</span>
+                    <span class="stat-valor" id="statVentas">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Ingresos hoy</span>
+                    <span class="stat-valor" id="statIngresos">$0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Productos vendidos</span>
+                    <span class="stat-valor" id="statProductos">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="caja-layout">
+            <div class="caja-izq">
+                <div class="controles">
+                    <input type="text" id="buscarCaja" placeholder="Buscar producto..." oninput="filtrarCaja()">
+                    <select id="filtroCajaCat" onchange="filtrarCaja()">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="productos-caja" id="productosCaja">
+                    <p class="loading">Cargando productos...</p>
+                </div>
+            </div>
+
+            <div class="caja-der">
+                <div class="venta-container">
+                    <div class="carrito-header">
+                        <h2>Venta actual</h2>
+                        <span class="carrito-badge" id="ventaBadge">0</span>
+                    </div>
+                    <div class="venta-items" id="ventaItems">
+                        <p class="carrito-vacio">Selecciona productos</p>
+                    </div>
+                    <div class="venta-footer">
+                        <div class="venta-totales">
+                            <div class="venta-fila">
+                                <span>Subtotal</span>
+                                <span id="ventaSubtotal">$0.00</span>
+                            </div>
+                            <div class="venta-fila venta-total-row">
+                                <span>Total</span>
+                                <span id="ventaTotal">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="venta-acciones">
+                            <button class="btn-vaciar" onclick="cancelarVenta()">Cancelar</button>
+                            <button class="btn btn-primary btn-confirmar" onclick="confirmarVenta()">
+                                Confirmar venta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="historial-section">
+            <div class="historial-header">
+                <h3 class="page-title" style="font-size:1.1rem;">📋 Historial de ventas</h3>
+                <button class="btn btn-secondary" onclick="limpiarHistorial()">🗑️ Limpiar historial</button>
+            </div>
+            <div class="tabla-wrapper">
+                <table class="tabla-inventario">
+                    <thead>
+                        <tr>
+                            <th>ID Venta</th>
+                            <th>Fecha</th>
+                            <th>Productos</th>
+                            <th>Cant.</th>
+                            <th>Total</th>
+                            <th>Comprobante</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historialBody">
+                        <tr><td colspan="6" class="loading">Sin ventas registradas</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="cerrarModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3>✅ Comprobante de Venta</h3>
+                <button class="modal-close" onclick="cerrarModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="cerrarModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="caja.js"></script>
+    <script>
+        const sesionCaja = verificarSesion();
+        if (sesionCaja) mostrarUsuarioHeader(sesionCaja);
+    </script>
+</body>
+
+</html>
